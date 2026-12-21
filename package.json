@@ -123,5 +123,8 @@
     "keyframes",
     "local-first"
   ],
-  "desktopName": "aava-cut.desktop"
+  "desktopName": "aava-cut.desktop",
+  "overrides": {
+    "tar": "^8.0.2"
+  }
 }

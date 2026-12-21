@@ -1,5 +1,72 @@
 # Changelog
 
+## 2.1.1 — 2026-11-12
+
+### Fixed
+
+- **Preview sizing after layout changes** — the program monitor now observes the actual stage size, retries when a panel reports zero dimensions, and redraws after the canvas backing store or shell size changes.
+- **Preview canvas redraw on decoded video frames** while playing, improving smoothness on browsers that only repaint on `seeked`/`canplay` events.
+- Canvas now uses `object-fit: contain` and cannot exceed the preview stage.
+- Canvas backing-store resize now schedules a draw immediately instead of waiting for the next media event.
+
+### Diagnostics
+
+- Reproduced and verified preview sizing in Chromium and Firefox at 1600 × 1000, 1280 × 800 and 900 × 700, with DPR 1–2.
+- Requested browser/console details from the reporter if the issue persists on Fedora 44.
+
+### Verification
+
+- 37/37 Playwright tests pass
+- Typecheck and production build pass
+- AppImage, DEB and RPM build
+
+## 2.1.0 — 2026-11-09
+
+### Polish
+
+- **Aava opens in dark mode by default** — the brand palette is now the first-run experience; light mode and system-following remain available.
+- New **first-cut guidance** on an empty program monitor and timeline.
+- **New project now asks before replacing a timeline** with clips, protecting accidental work loss.
+- **Save to disk** now updates the saved timestamp and status immediately.
+- New Aava favicon that matches the app mark.
+- Updated About and version surfaces for 2.1.
+
+### Performance
+
+- Split the production bundle into React, icon and state chunks.
+- Initial JavaScript chunk reduced from ~529 kB to ~276 kB.
+- Build no longer triggers the large-chunk warning.
+
+### Verification
+
+- 36/36 Playwright tests pass
+- Typecheck and production build pass
+- Bundle split verified
+- AppImage, DEB and RPM build
+
+## 2.0.1 — 2026-11-08
+
+### Added
+
+- **Aava website** — landing page for the suite at `aava.dev`, currently deployed at
+  `https://martintondel02.github.io/aava-site/` while DNS is configured.
+- Website link in **Settings → About**.
+- GitHub repository links updated to `martintondel02/aava-cut`.
+
+### Changed
+
+- GitHub repository renamed from `lumacut` to `aava-cut`.
+- Package and release artifacts are now `Aava-Cut-2.0.1-*`.
+- Public site covers the Aava Cut release, the broader Aava suite roadmap, download
+  packages and the brand guide.
+
+### Verification
+
+- Typecheck and production build pass
+- Full Playwright suite passes
+- AppImage, DEB and RPM build
+- Website desktop and mobile validated; no horizontal overflow
+
 ## 2.0.0 — 2026-11-08
 
 ### Rebrand
